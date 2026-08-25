@@ -1,14 +1,20 @@
-"""Problem 242: Valid Anagram
+"""Problem: Valid Anagram
 
 LeetCode: https://leetcode.com/problems/valid-anagram/
 Difficulty: Easy
-Summary: Check whether two strings contain exactly the same character counts.
-Approach: Count the first string's characters, then subtract for the second.
-Time complexity: O(n)
-Space complexity: O(k), where k is the number of distinct characters.
-Key learnings:
-- Different lengths cannot form anagrams.
-- Character counts catch differences that membership checks alone miss.
+
+Approach:
+First confirm that the strings have equal lengths.
+Count each character in the first string with a dictionary.
+Traverse the second string and subtract from those counts.
+Return False for a missing character or negative count; otherwise return True.
+
+Time: O(n)
+Space: O(k), where k is the number of unique characters.
+
+Key learning:
+Use a frequency map when collections must contain the same items and counts.
+Counting and subtracting verifies that match in linear time.
 """
 
 

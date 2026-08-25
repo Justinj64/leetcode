@@ -1,14 +1,19 @@
-"""Problem 1: Two Sum
+"""Problem: Two Sum
 
 LeetCode: https://leetcode.com/problems/two-sum/
 Difficulty: Easy
-Summary: Find two different indices whose values add up to the target.
-Approach: Store each seen value and its index, then look up each complement.
-Time complexity: O(n)
-Space complexity: O(n)
-Key learnings:
-- A hash map gives fast complement lookups.
-- Check for the complement before storing the current value.
+
+Approach:
+Traverse the array once with enumerate and calculate target - value.
+Store each previously seen value and its index in a dictionary.
+If the needed complement is already stored, return both indices.
+
+Time: O(n)
+Space: O(n)
+
+Key learning:
+For pair-sum problems, ask, "Have I already seen the number I need?"
+A hashmap stores values and their indices for quick complement lookups.
 """
 
 

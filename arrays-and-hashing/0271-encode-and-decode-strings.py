@@ -1,15 +1,19 @@
-"""Problem 271: Encode and Decode Strings
+"""Problem: Encode and Decode Strings
 
 LeetCode: https://leetcode.com/problems/encode-and-decode-strings/
 Difficulty: Medium
-Summary: Convert a list of strings to one string and recover the original list.
-Approach: Prefix each value with its length and a # separator, then parse it.
-Time complexity: O(c), where c is the total number of characters.
-Space complexity: O(c)
-Key learnings:
-- Length prefixes safely handle separators inside the original strings.
-- The decoder advances by the parsed length instead of searching for an ending.
-- This format also supports empty strings.
+
+Approach:
+Encode each string as its length, a # delimiter, and the string itself.
+To decode, read the length before # and then read exactly that many characters.
+Append the recovered word and move to the start of the next encoded chunk.
+
+Time: O(n), where n is the total number of characters across all strings.
+Space: O(n) for the encoded or decoded output.
+
+Key learning:
+A delimiter alone is ambiguous when the data can contain that delimiter.
+A length prefix tells the decoder exactly how many characters to read.
 """
 
 
@@ -30,6 +34,7 @@ def decode(encoded_string: str) -> list[str]:
         word_start = separator_index + 1
         word_end = word_start + length
         strings.append(encoded_string[word_start:word_end])
+        # Move to the start of the next chunk after reading the current word.
         index = word_end
 
     return strings

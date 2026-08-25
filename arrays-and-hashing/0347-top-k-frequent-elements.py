@@ -1,14 +1,19 @@
-"""Problem 347: Top K Frequent Elements
+"""Problem: Top K Frequent Elements
 
 LeetCode: https://leetcode.com/problems/top-k-frequent-elements/
 Difficulty: Medium
-Summary: Return the k integers that occur most often in the input list.
-Approach: Count values in a dictionary, sort by frequency, and take the first k.
-Time complexity: O(n log n)
-Space complexity: O(n)
-Key learnings:
-- A frequency dictionary turns repeated values into sortable counts.
-- A key function lets sorting use each dictionary item's count.
+
+Approach:
+Build a frequency dictionary for all numbers.
+Sort the unique values by their frequencies in descending order.
+Return the first k values from that ranking.
+
+Time: O(n + m log m), where m is the number of unique values.
+Space: O(m)
+
+Key learning:
+Separate the work into counting frequencies and then ranking by frequency.
+Here, k is how many top elements to return, not a minimum frequency.
 """
 
 

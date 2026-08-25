@@ -1,14 +1,19 @@
-"""Problem 217: Contains Duplicate
+"""Problem: Contains Duplicate
 
 LeetCode: https://leetcode.com/problems/contains-duplicate/
 Difficulty: Easy
-Summary: Determine whether any integer appears more than once in the list.
-Approach: Track values in a set and stop when a value is already present.
-Time complexity: O(n)
-Space complexity: O(n)
-Key learnings:
-- Sets provide fast average-case membership checks.
-- Returning early avoids scanning unnecessary values.
+
+Approach:
+Use a set to track values already seen while traversing the array once.
+Return True if a value is already in the set; otherwise, add it.
+Return False if the traversal finishes without finding a duplicate.
+
+Time: O(n)
+Space: O(n)
+
+Key learning:
+Use a set when the only question is whether a value has been seen before.
+A dictionary is unnecessary when no value or frequency needs to be stored.
 """
 
 

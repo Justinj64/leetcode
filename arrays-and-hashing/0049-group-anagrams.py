@@ -1,14 +1,19 @@
-"""Problem 49: Group Anagrams
+"""Problem: Group Anagrams
 
 LeetCode: https://leetcode.com/problems/group-anagrams/
 Difficulty: Medium
-Summary: Group words that contain the same letters with the same frequencies.
-Approach: Use each word's sorted letters as a dictionary key for its group.
-Time complexity: O(n * k log k), where k is the longest word length.
-Space complexity: O(n * k)
-Key learnings:
-- Anagrams share the same sorted representation.
-- A dictionary can collect several values under one normalized key.
+
+Approach:
+Sort the characters in each word to create a normalized representation.
+Use that sorted word as a dictionary key and append the original word.
+Return the dictionary values containing the completed groups.
+
+Time: O(n * m log m), where m is the average word length.
+Space: O(n * m)
+
+Key learning:
+To group related values, find a common representation for a hashmap key.
+All anagrams produce the same sorted string.
 """
 
 

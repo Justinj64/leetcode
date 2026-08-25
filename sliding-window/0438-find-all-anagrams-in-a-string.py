@@ -1,15 +1,20 @@
-"""Problem 438: Find All Anagrams in a String
+"""Problem: Find All Anagrams in a String
 
 LeetCode: https://leetcode.com/problems/find-all-anagrams-in-a-string/
 Difficulty: Medium
-Summary: Return the starting index of each substring that is an anagram of p.
-Approach: Sort p and compare it with each sorted fixed-size window in s.
-Time complexity: O((n - m + 1) * m log m), for window length m.
-Space complexity: O(m)
-Key learnings:
-- Only windows with the same length as p can be anagrams.
-- Sorting provides a simple canonical form for comparison.
-- Window bounds must include the final possible starting index.
+
+Approach:
+Set the window size to len(p) and sort p once.
+Slice every complete fixed-size window from s and sort that window.
+If the sorted values match, append the window's starting index.
+
+Time: O(n * k log k), where k = len(p).
+Space: O(k) for the temporary window and sorted values.
+
+Key learning:
+A fixed-size window moves its starting index one position at a time.
+There are len(s) - window_size + 1 valid starts because every window must
+contain enough characters to reach the full window size.
 """
 
 

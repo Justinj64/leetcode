@@ -1,15 +1,21 @@
-"""Problem 15: 3Sum
+"""Problem: 3Sum
 
 LeetCode: https://leetcode.com/problems/3sum/
 Difficulty: Medium
-Summary: Find every unique triplet whose values add up to zero.
-Approach: Sort the list, fix one value, and scan the rest with two pointers.
-Time complexity: O(n^2)
-Space complexity: O(n) auxiliary space, excluding the returned triplets.
-Key learnings:
-- Sorting makes pointer movement predictable from the current sum.
-- Skipping duplicates prevents repeated triplets.
-- Moving both pointers after a match continues the search efficiently.
+
+Approach:
+Sort the array, then fix one value with an outer loop.
+Use left and right pointers over the remaining values.
+Move left for a small sum, right for a large sum, and both for a zero sum.
+Skip duplicates so the same value-triplet is not returned more than once.
+
+Time: O(n^2)
+Space: O(1) auxiliary space, excluding output and depending on sorting.
+
+Key learning:
+After fixing a, 3Sum becomes 2Sum: a + b + c = 0, so b + c = -a.
+Sorting guides pointer movement. Repeated values may appear inside a valid
+triplet, but the same completed triplet must not be returned multiple times.
 """
 
 
